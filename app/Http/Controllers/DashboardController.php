@@ -16,8 +16,10 @@ class DashboardController extends Controller
     {
         $user = auth()->user();
 
-        $awalBulan = now()->startOfMonth()->toDateString();
-        $akhirBulan = now()->endOfMonth()->toDateString();
+        // Pakai Carbon (bukan string tanggal) agar batas atas ikut termasuk jam 23:59:59.
+        // Jika hanya "Y-m-d", transaksi pada hari terakhir bulan bisa terlewat.
+        $awalBulan = now()->startOfMonth()->startOfDay();
+        $akhirBulan = now()->endOfMonth()->endOfDay();
 
         // Pesanan aktif yang acaranya berlangsung bulan ini.
         $totalPesananAktif = Pesanan::query()
