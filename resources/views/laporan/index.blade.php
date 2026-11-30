@@ -10,7 +10,7 @@
     <x-page-header judul="Laporan"
                    deskripsi="Pemasukan, pengeluaran, laba bersih, dan tagihan yang belum lunas." />
 
-    <div class="mb-4 grid gap-4 lg:grid-cols-2 lg:items-stretch">
+    <div class="mb-4 grid gap-4 md:grid-cols-2 lg:items-start">
     <div class="space-y-4">
     {{-- Filter bulan --}}
     <form method="GET" action="{{ route('laporan.index') }}"
@@ -83,7 +83,18 @@
         @if ($ringkasanAiAktif)
             <p class="mt-2 whitespace-pre-line text-xs leading-relaxed text-kr-brown">{{ $ringkasanAi['teks'] }}</p>
             <p class="mt-1.5 text-[11px] text-kr-faint">Dibuat {{ $ringkasanAi['waktu'] }} dari angka laporan.</p>
+        @else
+            <p class="mt-2 text-[11px] leading-snug text-kr-muted">
+                Hanya angka total; tanpa nama atau kontak pelanggan.
+            </p>
         @endif
+
+        <div class="mt-2 flex flex-wrap gap-1.5">
+            <span class="rounded-full bg-kr-soft px-2 py-0.5 text-[11px] font-semibold text-kr-muted">Pemasukan</span>
+            <span class="rounded-full bg-kr-soft px-2 py-0.5 text-[11px] font-semibold text-kr-muted">Pengeluaran</span>
+            <span class="rounded-full bg-kr-soft px-2 py-0.5 text-[11px] font-semibold text-kr-muted">Laba</span>
+            <span class="rounded-full bg-kr-soft px-2 py-0.5 text-[11px] font-semibold text-kr-muted">Tagihan</span>
+        </div>
 
         @if (session('ringkasan_ai_error'))
             <p class="mt-2 rounded-kr-sm bg-kr-warning-soft px-3 py-2 text-[11px] text-kr-warning">
@@ -91,11 +102,11 @@
             </p>
         @endif
 
-        <form method="POST" action="{{ route('laporan.ringkasan-ai') }}" class="mt-auto pt-2">
+        <form method="POST" action="{{ route('laporan.ringkasan-ai') }}" class="border-t border-kr-line/70 pt-3">
             @csrf
             <input type="hidden" name="bulan" value="{{ $bulan }}">
             <button type="submit"
-                    class="inline-flex min-h-10 items-center justify-center rounded-kr-sm border border-kr-line-strong bg-white px-3 py-2 text-xs font-bold text-kr-brown transition hover:bg-kr-soft active:scale-[0.99]">
+                    class="inline-flex min-h-10 w-full items-center justify-center rounded-kr-sm border border-kr-line-strong bg-white px-3 py-2 text-xs font-bold text-kr-brown transition hover:bg-kr-soft active:scale-[0.99]">
                 {{ $ringkasanAiAktif ? 'Buat ulang ringkasan' : 'Buat ringkasan' }}
             </button>
         </form>
@@ -104,29 +115,33 @@
 
     {{-- Ringkasan keuangan --}}
     <section class="mb-4 rounded-kr-md bg-kr-ink px-4 py-4 text-white shadow-kr-card lg:px-6 lg:py-5">
-        <p class="text-[11px] font-semibold uppercase tracking-wide text-white/70">Pemasukan &middot; {{ $labelBulan }}</p>
-        <p class="mt-1 text-2xl font-bold tracking-tight tabular-nums">{{ $rupiah($pemasukan) }}</p>
+        <div class="lg:flex lg:items-center lg:justify-between lg:gap-6">
+            <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-white/70">Pemasukan &middot; {{ $labelBulan }}</p>
+                <p class="mt-1 text-2xl font-bold tracking-tight tabular-nums">{{ $rupiah($pemasukan) }}</p>
 
-        <div class="mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-3">
-            <div>
-                <p class="text-[11px] font-semibold uppercase tracking-wide text-white/60">Total pengeluaran</p>
-                <p class="mt-0.5 text-sm font-bold text-kr-danger-soft tabular-nums">{{ $rupiah($totalPengeluaran) }}</p>
+                @if ($dpHangus > 0)
+                    <p class="mt-1 text-[11px] text-white/60">
+                        Termasuk DP hangus {{ $rupiah($dpHangus) }}.
+                    </p>
+                @endif
             </div>
-            <div>
-                <p class="text-[11px] font-semibold uppercase tracking-wide text-white/60">
-                    {{ $laba >= 0 ? 'Laba bersih' : 'Rugi' }}
-                </p>
-                <p class="mt-0.5 text-sm font-bold tabular-nums {{ $laba >= 0 ? 'text-kr-success-soft' : 'text-kr-danger-soft' }}">
-                    {{ $rupiah(abs($laba)) }}
-                </p>
+
+            <div class="mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-3 lg:mt-0 lg:w-1/2 lg:border-t-0 lg:pt-0">
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-white/60">Total pengeluaran</p>
+                    <p class="mt-0.5 text-sm font-bold text-kr-danger-soft tabular-nums">{{ $rupiah($totalPengeluaran) }}</p>
+                </div>
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-white/60">
+                        {{ $laba >= 0 ? 'Laba bersih' : 'Rugi' }}
+                    </p>
+                    <p class="mt-0.5 text-sm font-bold tabular-nums {{ $laba >= 0 ? 'text-kr-success-soft' : 'text-kr-danger-soft' }}">
+                        {{ $rupiah(abs($laba)) }}
+                    </p>
+                </div>
             </div>
         </div>
-
-        @if ($dpHangus > 0)
-            <p class="mt-3 text-[11px] text-white/60">
-                Termasuk DP hangus {{ $rupiah($dpHangus) }}.
-            </p>
-        @endif
     </section>
 
     {{-- Rincian pengeluaran per kategori --}}
@@ -141,30 +156,32 @@
             </span>
         </div>
 
-        @forelse ($perKategori as $item)
-            @php
-                $persen = $totalPengeluaran > 0
-                    ? (int) round(((float) $item->total / $totalPengeluaran) * 100)
-                    : 0;
-            @endphp
+        <div class="mt-3 grid gap-x-6 gap-y-4 border-t border-kr-line/70 pt-3 md:grid-cols-2">
+            @forelse ($perKategori as $item)
+                @php
+                    $persen = $totalPengeluaran > 0
+                        ? (int) round(((float) $item->total / $totalPengeluaran) * 100)
+                        : 0;
+                @endphp
 
-            <div class="mt-3 border-t border-kr-line/70 pt-3 first:mt-3">
-                <div class="flex items-center justify-between gap-3">
-                    <p class="truncate text-sm font-semibold text-kr-brown">
-                        {{ $item->kategori?->nama_kategori ?? 'Tanpa kategori' }}
-                    </p>
-                    <p class="shrink-0 text-sm font-bold text-kr-ink tabular-nums">{{ $rupiah($item->total) }}</p>
+                <div>
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="truncate text-sm font-semibold text-kr-brown">
+                            {{ $item->kategori?->nama_kategori ?? 'Tanpa kategori' }}
+                        </p>
+                        <p class="shrink-0 text-sm font-bold text-kr-ink tabular-nums">{{ $rupiah($item->total) }}</p>
+                    </div>
+                    <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-kr-soft">
+                        <div class="h-full rounded-full bg-kr-primary" style="width: {{ $persen }}%"></div>
+                    </div>
+                    <p class="mt-1 text-[11px] text-kr-faint">{{ $persen }}% dari total pengeluaran</p>
                 </div>
-                <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-kr-soft">
-                    <div class="h-full rounded-full bg-kr-primary" style="width: {{ $persen }}%"></div>
-                </div>
-                <p class="mt-1 text-[11px] text-kr-faint">{{ $persen }}% dari total pengeluaran</p>
-            </div>
-        @empty
-            <p class="mt-3 border-t border-kr-line/70 pt-3 text-xs text-kr-faint">
-                Belum ada pengeluaran pada bulan ini.
-            </p>
-        @endforelse
+            @empty
+                <p class="text-xs text-kr-faint">
+                    Belum ada pengeluaran pada bulan ini.
+                </p>
+            @endforelse
+        </div>
     </section>
 
     {{-- Tagihan belum lunas --}}
@@ -201,17 +218,21 @@
             <div class="kr-table-wrap">
                 <table class="kr-table kr-table--fixed">
                     <colgroup>
-                        <col class="w-32">
+                        <col class="w-24">
                         <col>
-                        <col class="w-32">
-                        <col class="w-32">
-                        <col class="w-32">
+                        <col class="w-24">
+                        <col class="w-28">
+                        <col class="w-28">
+                        <col class="w-28">
+                        <col class="w-20">
                     </colgroup>
                     <thead>
                         <tr>
                             <th scope="col">No. invoice</th>
                             <th scope="col">Pelanggan</th>
                             <th scope="col">Tanggal acara</th>
+                            <th scope="col" class="num">Total</th>
+                            <th scope="col" class="num">Dibayar</th>
                             <th scope="col" class="num">Sisa tagihan</th>
                             <th scope="col">Status</th>
                         </tr>
@@ -239,7 +260,11 @@
                                     {{ $item->tanggal_acara?->locale('id')->isoFormat('D MMM YYYY') }}
                                 </td>
 
-                                <td data-label="Sisa tagihan" class="num strong text-kr-danger">{{ $rupiah($item->sisa_tagihan) }}</td>
+                                <td data-label="Total" class="num text-[15px] tabular-nums">{{ $rupiah($item->total) }}</td>
+
+                                <td data-label="Dibayar" class="num text-[15px] tabular-nums">{{ $rupiah($item->total_dibayar) }}</td>
+
+                                <td data-label="Sisa tagihan" class="num strong text-kr-danger text-[15px] tabular-nums">{{ $rupiah($item->sisa_tagihan) }}</td>
 
                                 <td data-label="Status">
                                     <x-status-bayar :status="$item->status_bayar" />
