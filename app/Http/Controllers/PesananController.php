@@ -133,7 +133,6 @@ class PesananController extends Controller
         }
 
         $data = $request->validated();
-        $statusLama = $pesanan->status;
 
         DB::transaction(function () use ($data, $request, $pesanan) {
             $pelanggan = $this->resolvePelanggan($data, $request);
@@ -152,13 +151,9 @@ class PesananController extends Controller
             $this->simpanItem($pesanan, $data['items']);
         });
 
-        if ($data['status'] === 'batal' && $statusLama !== 'batal') {
-            // Terapkan aturan DP hangus bila pembatalan dilakukan H-1.
-            $this->pesananService->batalkan($pesanan);
-        } else {
-            // Total bisa berubah, status bayar perlu dihitung ulang.
-            $this->pesananService->sinkronStatusBayar($pesanan);
-        }
+        // Total bisa berubah, status bayar perlu dihitung ulang.
+        // Pembatalan H-1 hanya lewat batalkan(), bukan lewat form ubah.
+        $this->pesananService->sinkronStatusBayar($pesanan);
 
         return redirect()
             ->route('pesanan.show', $pesanan)

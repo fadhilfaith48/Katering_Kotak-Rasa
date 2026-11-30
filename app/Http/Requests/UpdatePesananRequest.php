@@ -22,10 +22,13 @@ class UpdatePesananRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Batal bukan pilihan di form ubah: DP hangus diatur lewat tombol Batalkan.
+        // Pesanan yang sudah batal mengirim status batal tersembunyi agar tetap bisa dikoreksi.
         $statusDiizinkan = ['baru', 'diproses', 'selesai'];
 
-        // Status Batal menyangkut DP hangus, hanya Pemilik yang boleh.
-        if ($this->user()?->isPemilik()) {
+        $pesanan = $this->route('pesanan');
+
+        if ($pesanan && $pesanan->status === 'batal') {
             $statusDiizinkan[] = 'batal';
         }
 
@@ -68,7 +71,7 @@ class UpdatePesananRequest extends FormRequest
             'tanggal_acara.date' => 'Format tanggal acara tidak valid.',
             'tanggal_pesan.date' => 'Format tanggal pesan tidak valid.',
             'status.required' => 'Status pesanan wajib dipilih.',
-            'status.in' => 'Anda tidak memiliki hak untuk memilih status tersebut.',
+            'status.in' => 'Status Batal tidak bisa dipilih lewat form ubah. Gunakan tombol Batalkan pada detail pesanan.',
             'catatan_khusus.max' => 'Catatan maksimal 1000 karakter.',
 
             'items.required' => 'Tambahkan minimal satu item pesanan.',
