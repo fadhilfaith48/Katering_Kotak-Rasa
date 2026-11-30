@@ -47,6 +47,41 @@ class ResponsiveTest extends TestCase
             ->assertDontSee('Laporan');
     }
 
+    public function test_tampilan_tablet_memakai_ruang_dan_tagihan_menampilkan_total_serta_dibayar(): void
+    {
+        $pemilik = $this->pengguna('pemilik');
+        $pelanggan = Pelanggan::create([
+            'nama' => '[UJI] Tagihan Lengkap',
+            'no_telepon_wa' => '081200000009',
+        ]);
+
+        $pesanan = Pesanan::create([
+            'pelanggan_id' => $pelanggan->id,
+            'jalur_pesanan' => 'whatsapp',
+            'tanggal_pesan' => today()->toDateString(),
+            'tanggal_acara' => today()->addDay()->toDateString(),
+            'status' => 'baru',
+            'status_bayar' => 'dp',
+            'total' => 250000,
+        ]);
+
+        $pesanan->pembayaran()->create([
+            'tanggal_bayar' => today()->toDateString(),
+            'nominal' => 100000,
+            'jenis' => 'dp',
+        ]);
+
+        $this->actingAs($pemilik)
+            ->get(route('laporan.index'))
+            ->assertOk()
+            ->assertSee('md:max-w-3xl')
+            ->assertSee('md:grid-cols-2')
+            ->assertSee('>Total</th>', false)
+            ->assertSee('>Dibayar</th>', false)
+            ->assertSee('Rp 250.000')
+            ->assertSee('Rp 100.000');
+    }
+
     public function test_daftar_memakai_tabel_data_dengan_label_untuk_hp(): void
     {
         $pemilik = $this->pengguna('pemilik');

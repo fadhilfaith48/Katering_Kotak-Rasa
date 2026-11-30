@@ -137,7 +137,9 @@ class LaporanTest extends TestCase
             ->assertOk()
             ->assertSee('Rp 111.000')
             ->assertSee('Rp 11.100')
-            ->assertDontSee('Rp 222.000')
+            // Tagihan sengaja tidak dibatasi bulan, jadi total pesanan lama boleh tampil di sana.
+            // Pemeriksaan negatif difokuskan ke angka ringkasan yang diakhiri </p>.
+            ->assertDontSee('Rp 222.000</p>', false)
             ->assertDontSee('Rp 22.200');
 
         $this->actingAs($pemilik)
@@ -145,7 +147,7 @@ class LaporanTest extends TestCase
             ->assertOk()
             ->assertSee('Rp 222.000')
             ->assertSee('Rp 22.200')
-            ->assertDontSee('Rp 111.000')
+            ->assertDontSee('Rp 111.000</p>', false)
             ->assertDontSee('Rp 11.100');
     }
 
@@ -222,6 +224,18 @@ class LaporanTest extends TestCase
             ->assertSee('Rp 100.000')
             ->assertSee('Semua tagihan lunas')
             ->assertDontSee('[UJI] Hangus');
+    }
+
+    public function test_omzet_dashboard_termasuk_pembayaran_tanggal_akhir_bulan(): void
+    {
+        $pemilik = $this->pengguna('pemilik');
+        $pesanan = $this->pesanan('[UJI] Akhir Bulan', 500000);
+        $this->bayar($pesanan, 500000, 'dp', now()->endOfMonth()->toDateString());
+
+        $this->actingAs($pemilik)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Rp 500.000');
     }
 
     public function test_dashboard_tetap_mengecualikan_dp_hangus(): void
