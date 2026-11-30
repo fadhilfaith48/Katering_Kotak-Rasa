@@ -53,12 +53,24 @@ class PwaTest extends TestCase
         }
     }
 
+    public function test_file_logo_dan_favicon_tersedia(): void
+    {
+        foreach (['images/logo-kotakrasa.png', 'favicon.png', 'favicon.ico'] as $path) {
+            $this->assertFileExists(public_path($path));
+        }
+
+        $ukuran = getimagesize(public_path('favicon.png'));
+        $this->assertSame(96, $ukuran[0]);
+        $this->assertSame(96, $ukuran[1]);
+    }
+
     public function test_halaman_offline_bisa_diakses_tanpa_login(): void
     {
         $this->get(route('offline'))
             ->assertOk()
             ->assertSee('Tidak ada koneksi')
-            ->assertSee('Coba lagi');
+            ->assertSee('Coba lagi')
+            ->assertSee('images/logo-kotakrasa.png');
     }
 
     public function test_halaman_login_memuat_manifest_dan_tombol_pasang(): void
@@ -68,7 +80,9 @@ class PwaTest extends TestCase
             ->assertSee('rel="manifest"', false)
             ->assertSee('/manifest.webmanifest')
             ->assertSee('data-install-app', false)
-            ->assertSee('Pasang Aplikasi');
+            ->assertSee('Pasang Aplikasi')
+            ->assertSee('images/logo-kotakrasa.png')
+            ->assertDontSee('M21 7.5 12 3', false);
     }
 
     public function test_sidebar_pengguna_juga_memuat_tombol_pasang(): void
@@ -77,7 +91,9 @@ class PwaTest extends TestCase
             ->get(route('dashboard'))
             ->assertOk()
             ->assertSee('rel="manifest"', false)
-            ->assertSee('data-install-app', false);
+            ->assertSee('data-install-app', false)
+            ->assertSee('images/logo-kotakrasa.png')
+            ->assertDontSee('M21 7.5 12 3', false);
     }
 
     public function test_service_worker_hanya_menyimpan_aset_statis(): void
