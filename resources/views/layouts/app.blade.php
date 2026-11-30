@@ -75,7 +75,7 @@
     <div class="min-h-screen lg:pl-64">
     {{-- Header --}}
     <header class="sticky top-0 z-30 border-b border-kr-line/70 bg-white/90 backdrop-blur">
-        <div class="mx-auto flex max-w-md items-center justify-between gap-3 px-4 py-3.5 lg:max-w-6xl lg:px-8">
+        <div class="mx-auto flex max-w-md items-center justify-between gap-3 px-4 py-3.5 sm:max-w-xl md:max-w-3xl lg:max-w-6xl lg:px-8">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
                 <span class="grid h-10 w-10 shrink-0 place-items-center rounded-kr-sm bg-kr-primary text-white shadow-kr-raised">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -112,7 +112,7 @@
     </header>
 
     {{-- Konten --}}
-    <main class="mx-auto w-full max-w-md px-4 pb-28 pt-6 lg:max-w-6xl lg:px-8 lg:pb-12 lg:pt-8">
+    <main class="mx-auto w-full max-w-md px-4 pb-28 pt-6 sm:max-w-xl md:max-w-3xl lg:max-w-6xl lg:px-8 lg:pb-12 lg:pt-8">
         @if (session('success'))
             <div class="mb-5 flex items-start gap-2 rounded-kr-sm border border-kr-success/20 bg-kr-success-soft px-3.5 py-3 text-sm text-kr-success-deep">
                 <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -137,7 +137,7 @@
     {{-- Navigasi bawah --}}
     <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-kr-line/80 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
          aria-label="Navigasi utama">
-        <div class="mx-auto flex max-w-md items-stretch px-1.5">
+        <div class="mx-auto flex max-w-md items-stretch px-1.5 sm:max-w-xl md:max-w-3xl">
             @foreach ($menuBawah as $menu)
                 @php
                     $aktif = request()->routeIs($menu['cocok']);
