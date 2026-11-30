@@ -1,5 +1,5 @@
 /* Service worker KotakRasa: aset statis saja. Data aplikasi tetap online. */
-const NAMA_CACHE = 'kotakrasa-v2';
+const NAMA_CACHE = 'kotakrasa-v3';
 const HALAMAN_OFFLINE = '/offline';
 
 const ASET_AWAL = [
