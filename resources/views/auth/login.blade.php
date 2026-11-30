@@ -18,7 +18,7 @@
             {{-- Brand --}}
             <div class="flex flex-col items-center text-center">
                 <span class="grid h-16 w-16 place-items-center rounded-kr-lg bg-white p-1 shadow-kr-raised">
-                    <img src="{{ asset('images/logo-kotakrasa.png') }}" alt="KotakRasa" class="h-full w-full object-contain">
+                    <img src="{{ asset('images/logo-kotakrasa.png') }}" alt="KotakRasa" class="h-full w-full object-contain" style="object-fit: contain;">
                 </span>
                 <h1 class="mt-4 text-2xl font-bold tracking-tight text-kr-ink">KotakRasa</h1>
                 <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-kr-faint">Katering &amp; Invoice</p>
