@@ -10,10 +10,10 @@
         </svg>
     </span>
 
-    <p class="mt-4 text-sm font-semibold text-kr-ink">{{ $judul }}</p>
+    <p class="mt-4 text-base font-semibold text-kr-ink">{{ $judul }}</p>
 
     @if ($deskripsi)
-        <p class="mx-auto mt-1.5 max-w-xs text-sm leading-relaxed text-kr-faint">{{ $deskripsi }}</p>
+        <p class="mx-auto mt-1.5 max-w-xs text-base leading-relaxed text-kr-faint">{{ $deskripsi }}</p>
     @endif
 
     @if ($slot->isNotEmpty())

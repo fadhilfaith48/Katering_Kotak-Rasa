@@ -7,7 +7,7 @@
     <div class="min-w-0">
         <h1 class="text-2xl font-bold tracking-tight text-kr-ink sm:text-3xl">{{ $judul }}</h1>
         @if ($deskripsi)
-            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-kr-muted">{{ $deskripsi }}</p>
+            <p class="mt-1.5 max-w-2xl text-base leading-relaxed text-kr-muted">{{ $deskripsi }}</p>
         @endif
     </div>
 

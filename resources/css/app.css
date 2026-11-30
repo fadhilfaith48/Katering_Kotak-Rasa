@@ -99,7 +99,7 @@
         padding: 0.875rem 0.75rem;
         border-bottom: 1px solid color-mix(in srgb, var(--color-kr-line) 72%, white);
         color: var(--color-kr-brown);
-        font-size: 0.875rem;
+        font-size: 1rem;
         line-height: 1.45;
         vertical-align: middle;
     }
@@ -218,7 +218,7 @@
             padding: 0.55rem 0 0.6rem;
             border-bottom: 1px solid var(--color-kr-line);
             color: var(--color-kr-ink);
-            font-size: 0.9375rem;
+            font-size: 1rem;
             font-weight: 700;
             text-align: left;
         }
