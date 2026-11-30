@@ -17,11 +17,8 @@
         <div class="w-full max-w-sm lg:max-w-md">
             {{-- Brand --}}
             <div class="flex flex-col items-center text-center">
-                <span class="grid h-16 w-16 place-items-center rounded-kr-lg bg-kr-primary text-white shadow-kr-raised">
-                    <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5 12 3 3 7.5v9L12 21l9-4.5v-9Z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5 12 12l9-4.5M12 12v9" />
-                    </svg>
+                <span class="grid h-16 w-16 place-items-center rounded-kr-lg bg-white p-1 shadow-kr-raised">
+                    <img src="{{ asset('images/logo-kotakrasa.png') }}" alt="KotakRasa" class="h-full w-full object-contain">
                 </span>
                 <h1 class="mt-4 text-2xl font-bold tracking-tight text-kr-ink">KotakRasa</h1>
                 <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-kr-faint">Katering &amp; Invoice</p>

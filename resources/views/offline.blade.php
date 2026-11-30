@@ -33,8 +33,8 @@
             display: grid;
             place-items: center;
             border-radius: 18px;
-            background: #F97316;
-            box-shadow: 0 10px 24px rgba(249, 115, 22, .25);
+            background: #fff;
+            box-shadow: 0 10px 24px rgba(249, 115, 22, .18);
         }
         h1 { margin: 20px 0 8px; font-size: 22px; letter-spacing: -.02em; }
         p { margin: 0; color: #806B5F; font-size: 14px; line-height: 1.6; }
@@ -67,11 +67,8 @@
 </head>
 <body>
     <main>
-        <div class="logo" aria-hidden="true">
-            <svg class="h-8 w-8" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5 12 3 3 7.5v9L12 21l9-4.5v-9Z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5 12 12l9-4.5M12 12v9" />
-            </svg>
+        <div class="logo">
+            <img src="{{ asset('images/logo-kotakrasa.png') }}" alt="KotakRasa" width="48" height="48" style="width: 48px; height: 48px; object-fit: contain;">
         </div>
 
         <h1>Tidak ada koneksi</h1>

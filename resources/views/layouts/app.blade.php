@@ -32,11 +32,8 @@
     <aside class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col overflow-y-auto border-r border-kr-line/80 bg-white px-4 py-6 lg:flex"
            aria-label="Navigasi desktop">
         <a href="{{ route('dashboard') }}" class="flex items-center gap-3 rounded-kr-md px-2 py-1.5">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-kr-sm bg-kr-primary text-white shadow-kr-raised">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5 12 3 3 7.5v9L12 21l9-4.5v-9Z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5 12 12l9-4.5M12 12v9" />
-                </svg>
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-kr-sm bg-white shadow-kr-raised">
+                <img src="{{ asset('images/logo-kotakrasa.png') }}" alt="KotakRasa" class="h-full w-full object-contain">
             </span>
             <span class="leading-tight">
                 <span class="block text-base font-bold tracking-tight text-kr-ink">KotakRasa</span>
@@ -77,11 +74,8 @@
     <header class="sticky top-0 z-30 border-b border-kr-line/70 bg-white/90 backdrop-blur">
         <div class="mx-auto flex max-w-md items-center justify-between gap-3 px-4 py-3.5 sm:max-w-xl md:max-w-3xl lg:max-w-6xl lg:px-8">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-kr-sm bg-kr-primary text-white shadow-kr-raised">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5 12 3 3 7.5v9L12 21l9-4.5v-9Z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5 12 12l9-4.5M12 12v9" />
-                    </svg>
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-kr-sm bg-white shadow-kr-raised">
+                    <img src="{{ asset('images/logo-kotakrasa.png') }}" alt="KotakRasa" class="h-full w-full object-contain">
                 </span>
                 <span class="leading-tight">
                     <span class="block text-base font-bold tracking-tight text-kr-ink">KotakRasa</span>
