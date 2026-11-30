@@ -167,6 +167,36 @@ class PembayaranTest extends TestCase
         $this->assertSame(0.0, $pesanan->sisa_tagihan);
     }
 
+    public function test_status_batal_lewat_update_tidak_menghanguskan_dp(): void
+    {
+        $pemilik = $this->pengguna('pemilik');
+        $pesanan = $this->pesananContoh(['tanggal_acara' => today()->addDay()->toDateString()]);
+        $pembayaran = $this->bayar($pesanan, 150000, 'dp');
+
+        $this->actingAs($pemilik)
+            ->put(route('pesanan.update', $pesanan), [
+                'pelanggan_id' => $pesanan->pelanggan_id,
+                'jalur_pesanan' => $pesanan->jalur_pesanan,
+                'tanggal_pesan' => $pesanan->tanggal_pesan->toDateString(),
+                'tanggal_acara' => $pesanan->tanggal_acara->toDateString(),
+                'status' => 'batal',
+                'items' => [
+                    [
+                        'menu_id' => $pesanan->items()->value('menu_id'),
+                        'jumlah' => 20,
+                        'harga_satuan' => 25000,
+                    ],
+                ],
+            ])
+            ->assertSessionHasErrors('status');
+
+        $pesanan->refresh();
+
+        $this->assertSame('baru', $pesanan->status);
+        $this->assertSame('dp', $pembayaran->fresh()->jenis);
+        $this->assertSame(0.0, $pesanan->dp_hangus);
+    }
+
     public function test_batal_bukan_h1_tidak_menghanguskan_dp(): void
     {
         $pemilik = $this->pengguna('pemilik');

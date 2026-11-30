@@ -235,11 +235,29 @@ class PesananTest extends TestCase
         $this->assertSame('baru', $pesanan->fresh()->status);
     }
 
-    public function test_pemilik_dapat_membatalkan_pesanan(): void
+    public function test_pemilik_dapat_membatalkan_pesanan_lewat_tombol_batalkan(): void
     {
         $pemilik = $this->pengguna('pemilik');
         $pesanan = $this->pesananContoh();
+
+        $this->actingAs($pemilik)
+            ->post(route('pesanan.batal', $pesanan))
+            ->assertRedirect(route('pesanan.show', $pesanan));
+
+        $this->assertSame('batal', $pesanan->fresh()->status);
+    }
+
+    public function test_status_batal_tidak_bisa_dipilih_lewat_form_ubah(): void
+    {
+        $pemilik = $this->pengguna('pemilik');
+        $pesanan = $this->pesananContoh(['tanggal_acara' => today()->addDay()->toDateString()]);
         $menu = $this->menu();
+
+        $pembayaran = $pesanan->pembayaran()->create([
+            'tanggal_bayar' => today()->toDateString(),
+            'nominal' => 150000,
+            'jenis' => 'dp',
+        ]);
 
         $this->actingAs($pemilik)
             ->put(route('pesanan.update', $pesanan), [
@@ -252,9 +270,39 @@ class PesananTest extends TestCase
                     ['menu_id' => $menu->id, 'jumlah' => 2, 'harga_satuan' => 25000],
                 ],
             ])
+            ->assertSessionHasErrors('status');
+
+        $this->assertSame('baru', $pesanan->fresh()->status);
+        $this->assertDatabaseHas('pembayaran', [
+            'id' => $pembayaran->id,
+            'jenis' => 'dp',
+        ]);
+    }
+
+    public function test_pesanan_sudah_batal_masih_bisa_diubah_pemilik(): void
+    {
+        $pemilik = $this->pengguna('pemilik');
+        $pesanan = $this->pesananContoh(['status' => 'batal']);
+        $menu = $this->menu();
+
+        $this->actingAs($pemilik)
+            ->put(route('pesanan.update', $pesanan), [
+                'pelanggan_id' => $pesanan->pelanggan_id,
+                'jalur_pesanan' => 'whatsapp',
+                'tanggal_pesan' => $pesanan->tanggal_pesan->toDateString(),
+                'tanggal_acara' => $pesanan->tanggal_acara->toDateString(),
+                'status' => 'batal',
+                'catatan_khusus' => 'Koreksi catatan pesanan batal.',
+                'items' => [
+                    ['menu_id' => $menu->id, 'jumlah' => 2, 'harga_satuan' => 25000],
+                ],
+            ])
             ->assertSessionHasNoErrors();
 
-        $this->assertSame('batal', $pesanan->fresh()->status);
+        $pesanan->refresh();
+
+        $this->assertSame('batal', $pesanan->status);
+        $this->assertSame('Koreksi catatan pesanan batal.', $pesanan->catatan_khusus);
     }
 
     public function test_update_menghitung_ulang_total_dan_mengganti_item(): void
